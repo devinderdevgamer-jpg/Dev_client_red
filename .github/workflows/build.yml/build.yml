@@ -15,9 +15,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract source
-        run: unzip -o src.zip
-
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -27,12 +24,16 @@ jobs:
         with:
           gradle-version: '9.3'
 
+      - name: Extract project
+        run: unzip -o DEV_CLIENT-Right-Shift-menu-source.zip
+
       - name: Build mod
+        working-directory: DEV_CLIENT
         run: gradle build --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
           name: DEV_CLIENT-jar
-          path: build/libs/*.jar
+          path: DEV_CLIENT/build/libs/*.jar
           if-no-files-found: error
           
